@@ -1,0 +1,6 @@
+path: tailwater_only
+train: images/train
+val: images/val
+
+nc: 1
+names: ['tailwater']
