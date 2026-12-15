@@ -262,7 +262,16 @@ class v8DetectionLoss:
         self.use_dfl = m.reg_max > 1
 
         self.assigner = TaskAlignedAssigner(topk=tal_topk, num_classes=self.nc, alpha=0.5, beta=6.0)
-        self.bbox_loss = BboxLoss(m.reg_max).to(device)
+        self.bbox_loss = BboxLoss(
+            m.reg_max,
+            imgsz=getattr(h, "imgsz", 640),
+            iou_type=getattr(h, "iou_type", "Ciou"),
+            Inner_iou=getattr(h, "Inner_iou", False),
+            Focal=getattr(h, "Focal", False),
+            Focaler=getattr(h, "Focaler", False),
+            epoch=getattr(h, "epochs", 300),
+            alpha=getattr(h, "alpha", 1),
+        ).to(device)
         self.proj = torch.arange(m.reg_max, dtype=torch.float, device=device)
 
     def preprocess(self, targets: torch.Tensor, batch_size: int, scale_tensor: torch.Tensor) -> torch.Tensor:
